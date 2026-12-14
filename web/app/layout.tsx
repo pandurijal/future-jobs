@@ -18,6 +18,10 @@ export const viewport: Viewport = { themeColor: "#0f3b46", colorScheme: "dark" }
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        {/* page-visit counts; the hash holds the role being viewed, so it is left out */}
+        <script defer src="https://umami-pr.up.railway.app/script.js" data-website-id="d1ccc5cd-5582-4a1a-a27d-d39ca7efbe94" data-exclude-hash="true" />
+      </head>
       <body>
         <header>
           <Link href="/" className="brand"><Bird size={22} aria-hidden /> Future Jobs</Link>

@@ -59,6 +59,7 @@ export default function About() {
       </p>
       <h2>Your input</h2>
       <p>Searching and task matching happen in your browser. What you type is not sent anywhere or saved.</p>
+      <p>Page visits are counted with Umami. What you type and which role you open are not included.</p>
       <p>
         Matching is by keywords with a short list of synonyms. On 30 made-up examples, the expected occupation was
         among the top three every time with a job title, and about two times in three without one.
