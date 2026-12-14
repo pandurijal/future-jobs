@@ -1,5 +1,6 @@
-# Source data and anything derived from it stays local (WEF material must never be committed)
-data/
+# Source downloads and intermediate files stay local. Never commit the WEF PDFs.
+# web/public/data/ holds the processed files the site needs, and is committed.
+/data/
 *.pdf
 .DS_Store
 .env*
@@ -9,6 +10,6 @@ __pycache__/
 web/node_modules/
 web/.next/
 web/out/
-web/public/data/
+.wrangler/
 web/next-env.d.ts
 *.tsbuildinfo

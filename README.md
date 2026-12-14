@@ -25,11 +25,13 @@ It has four screens:
 
 ## Data
 
-The repository holds code only. You download the sources yourself into `data/`, which git ignores.
+The app's processed data is in `web/public/data/`, so the site builds from a fresh clone. To rebuild it
+you download the sources yourself into `data/`, which git ignores. The source files, including the WEF
+PDFs, are not in the repository.
 
 | Source | Folder | Files used | Licence |
 |---|---|---|---|
-| World Economic Forum, Future of Jobs Report 2023, 2025, 2027 | `data/wef/` | The three PDFs | All rights reserved by WEF. Never commit them or anything extracted from them. |
+| World Economic Forum, Future of Jobs Report 2023, 2025, 2027 | `data/wef/` | The three PDFs | All rights reserved by WEF. Never commit the PDFs. |
 | O*NET 31.0 Database, USDOL/ETA | `data/onet/db_31_0_csv/` | `occupation_data`, `task_statements`, `task_ratings`, `related_occupations`, `knowledge`, `essential_skills`, `transferable_skills`, `software_skills`, `job_titles` | CC BY 4.0 |
 | Anthropic Economic Index, release of 26 June 2026 | `data/aei/release_2026_06_26/data/` | `aei_claude_ai_2026-06-26.csv` | CC BY (data) |
 
@@ -216,8 +218,12 @@ npm test
 npm run dev
 ```
 
-`npm run build` writes a static site to `web/out/`. It contains WEF figures, so check the World Economic
-Forum's terms before putting it anywhere public.
+To only run the site, `cd web`, `npm install` and `npm run dev` are enough.
+
+### Deploy
+
+`npx wrangler deploy` in the repository root builds the site and uploads it to Cloudflare. A Cloudflare
+project connected to this repository runs the same command on every push.
 
 ## Attribution
 
@@ -237,6 +243,7 @@ analysis. The World Economic Forum has not reviewed or endorsed it.
 
 ## Licence
 
-The code is under the [MIT License](LICENSE). The licence does not cover any of the source data.
+The code is under the [MIT License](LICENSE). The licence does not cover the data: the files in
+`web/public/data/` carry figures and text from the sources above, under their own terms.
 
 Built by [Pandu Rijal](https://pandurijal.com).

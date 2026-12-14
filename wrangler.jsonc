@@ -1,0 +1,8 @@
+{
+  // Cloudflare runs `npx wrangler deploy` here: build the static site, then upload it.
+  "name": "future-jobs",
+  "compatibility_date": "2026-12-14",
+  "build": { "command": "cd web && npm ci && npm run build" },
+  "assets": { "directory": "./web/out", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "futurejobs.pandurijal.com", "custom_domain": true }]
+}
