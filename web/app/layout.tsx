@@ -35,6 +35,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <footer>
           <span>Built by <a href="https://pandurijal.com" target="_blank" rel="noopener">Pandu Rijal</a></span>
           <Tip label="About this project" text="Independent project, not affiliated with or endorsed by the World Economic Forum." />
+          <a className="repo" href="https://github.com/pandurijal/future-jobs" target="_blank" rel="noopener">GitHub</a>
         </footer>
       </body>
     </html>

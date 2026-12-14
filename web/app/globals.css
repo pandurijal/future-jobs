@@ -336,3 +336,4 @@ aside h4 { margin: 8px 0 0; font-size: 15px; color: var(--soft); }
 .perch.explore .wing { color: var(--explore); }
 .perch.explore[aria-pressed="true"] span { background: var(--explore); }
 .strength:not(.strong) { border-color: var(--explore); color: var(--explore); }
+footer .repo { margin-left: 16px; }
