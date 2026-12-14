@@ -230,7 +230,10 @@ has not approved, endorsed or tested these modifications. O*NET® is a trademark
 AI usage data: [Anthropic Economic Index](https://huggingface.co/datasets/Anthropic/EconomicIndex) by
 Anthropic, CC BY.
 
-Role and skill figures: World Economic Forum, Future of Jobs Reports 2023, 2025 and 2027.
+Role and skill figures: World Economic Forum, Future of Jobs Reports 2023, 2025 and 2027. This project
+materially transforms that data: values are measured from charts where not printed, roles are matched
+across reports and to O*NET, and the labels, suggested moves and skills map areas are the project's own
+analysis. The World Economic Forum has not reviewed or endorsed it.
 
 ## Licence
 

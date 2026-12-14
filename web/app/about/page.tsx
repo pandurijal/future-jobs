@@ -27,8 +27,14 @@ export default function About() {
       </p>
       <h2>Sources</h2>
       <p>
-        Role figures: World Economic Forum, Future of Jobs Reports 2023, 2025 and 2027. Each value shows its report
-        year and page number.
+        Role and skill figures: World Economic Forum, Future of Jobs Reports 2023, 2025 and 2027. Each value shows its
+        report year and page number.
+      </p>
+      <p>
+        <strong>We have materially transformed this data.</strong> Per-role values that a report does not print were
+        measured from its charts and are marked estimated. Roles are matched across the three reports and to O*NET
+        occupations by our own judgment. The consistency labels, suggested moves and the areas of the skills map are
+        our own analysis. The World Economic Forum has not reviewed or endorsed any of it.
       </p>
       <p>
         This site includes information from the{" "}
