@@ -51,6 +51,12 @@ export default function About() {
         of 26 June 2026, covering Claude.ai usage in April and May 2026. “Mostly automation” or “mostly augmentation”
         means at least 55% of classified use. Only about one in six O*NET tasks has data; the rest are “unknown”.
       </p>
+      <p>
+        This service uses the <a href="https://esco.ec.europa.eu/">ESCO classification</a> of the European Commission
+        (v1.2.1), joined with the official <a href="https://esco.ec.europa.eu/en/use-esco/other-crosswalks">ESCO–O*NET
+        crosswalk</a>. Modifications: only exact and close matches are used, and essential skills are compared between
+        occupations to suggest what to build. Job titles from ESCO are added to search.
+      </p>
       <h2>Your input</h2>
       <p>Searching and task matching happen in your browser. What you type is not sent anywhere or saved.</p>
       <p>

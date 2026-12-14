@@ -7,6 +7,7 @@ must be checked before any public deployment.
 import json
 from pathlib import Path
 
+from pipeline import esco
 from pipeline import map_roles as mr
 from pipeline import paths
 
@@ -92,6 +93,9 @@ def main():
         for role_id in codes.get(r["O*NET-SOC Code"], []):
             for title in (r["Job Title"], r["Title"]):
                 titles.setdefault(title, set()).add(role_id)
+    for code, role_ids in codes.items():
+        for title in esco.titles(code):
+            titles.setdefault(title, set()).update(role_ids)
 
     OUT.mkdir(parents=True, exist_ok=True)
     ordered = sorted(roles.values(), key=lambda r: r["name"].lower())

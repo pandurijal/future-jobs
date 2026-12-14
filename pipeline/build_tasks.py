@@ -6,6 +6,7 @@ Used by the "Make it about me" page. Writes web/public/data/occupations.json (gi
 import csv
 import json
 
+from pipeline import esco
 from pipeline import map_roles as mr
 from pipeline import paths
 from pipeline.build_app_data import OUT
@@ -68,7 +69,7 @@ def main():
             "code": code,
             "title": r["Title"],
             "about": r["Description"],
-            "titles": alternates.get(code, []),
+            "titles": list(dict.fromkeys(alternates.get(code, []) + esco.titles(code))),
             "tasks": listed,
             "roles": sorted(in_roles.get(code, [])),
             "paths": describe({**role_codes, "__here__": {code}}, "__here__",

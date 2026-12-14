@@ -7,6 +7,7 @@ export type Task = [text: string, automation?: number, augmentation?: number, mo
 export type Move = {
   roles: string[]; from: string; to: string; toCode: string; primary: boolean; closestOnly: boolean;
   shared: string[]; build: string[]; software: string[]; noProfile: boolean;
+  esco: { shared: string[]; build: string[] } | null;
 };
 export type Occupation = {
   code: string; title: string; about: string; titles: string[]; tasks: Task[]; roles: string[]; paths: Move[];

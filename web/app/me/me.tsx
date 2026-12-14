@@ -221,19 +221,25 @@ function Fly({ data, occupation }: { data: Data; occupation: Occupation }) {
               Rising in every report that lists it. O*NET rates {chosen.path.to} as {chosen.path.primary ? "closely" : "loosely"} related
               to your occupation{chosen.path.closestOnly && "; one side is only a closest match"}.
             </p>
-            <p>Skills, tools and tasks describe the typical US job (O*NET), not you.</p>
+            <p>Skills come from ESCO (Europe) and O*NET (US), tools and tasks from O*NET. They describe typical jobs, not you.</p>
           </More>
         </h2>
         <Strength primary={chosen.path.primary} closestOnly={chosen.path.closestOnly} />
         <Growth role={chosen.role} />
+        {chosen.path.esco && (
+          <>
+            <h3>Skills to build <Tip text="From ESCO, the European occupation classification: skills it lists as essential there but not for your occupation." /></h3>
+            <Chips tone="gap" items={chosen.path.esco.build} />
+            {chosen.path.esco.shared.length > 0 && (<><h3>You likely have</h3><Chips tone="have" items={chosen.path.esco.shared} /></>)}
+          </>
+        )}
         {chosen.path.noProfile ? (
-          <p>O*NET has no skill ratings here.</p>
+          !chosen.path.esco && <p>No skill ratings for this move.</p>
         ) : (
           <>
-            <h3>To build</h3>
-            <Chips tone="gap" items={chosen.path.build} />
-            <h3>You likely have</h3>
-            <Chips tone="have" items={chosen.path.shared} />
+            <h3>{chosen.path.esco ? "Broad areas to grow" : "To build"} <Tip text="From O*NET (US): areas rated clearly more important there." /></h3>
+            <Chips tone={chosen.path.esco ? "tool" : "gap"} items={chosen.path.build} />
+            {!chosen.path.esco && (<><h3>You likely have</h3><Chips tone="have" items={chosen.path.shared} /></>)}
           </>
         )}
         {chosen.path.software.length > 0 && (<><h3>Tools</h3><Chips tone="tool" items={chosen.path.software.slice(0, 4)} /></>)}

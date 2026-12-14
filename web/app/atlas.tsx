@@ -221,7 +221,13 @@ function Paths({ role, roles, onPick }: { role: Role; roles: Role[]; onPick: (id
               <span>{signed(net)}</span>
             </summary>
             <Strength primary={p.primary} closestOnly={p.closestOnly} />
-            {p.noProfile ? <p className="quiet">No skill ratings.</p> : <><h4>To build</h4><Chips tone="gap" items={p.build} /></>}
+            {p.esco ? (
+              <><h4>Skills to build (ESCO)</h4><Chips tone="gap" items={p.esco.build.slice(0, 5)} /></>
+            ) : p.noProfile ? (
+              <p className="quiet">No skill ratings.</p>
+            ) : (
+              <><h4>To build</h4><Chips tone="gap" items={p.build} /></>
+            )}
             {p.software.length > 0 && <><h4>Tools</h4><Chips tone="tool" items={p.software.slice(0, 4)} /></>}
             <button className="go" onClick={() => onPick(first.id)}>See this role <ArrowRight size={16} aria-hidden /></button>
           </details>

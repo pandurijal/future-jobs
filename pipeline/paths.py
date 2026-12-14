@@ -4,6 +4,7 @@ Relatedness, skills, knowledge and software come from O*NET. They describe the t
 occupation in the US, not the person reading.
 """
 
+from pipeline import esco
 from pipeline import map_roles as mr
 
 DB = mr.ONET.parent
@@ -103,6 +104,7 @@ def describer(roles):
                 "build": to_build,
                 "software": sorted(new, key=lambda k: (not new[k], k))[:6],
                 "noProfile": here not in skills or there not in skills,
+                "esco": esco.moves(here, there),
             })
         return out
 

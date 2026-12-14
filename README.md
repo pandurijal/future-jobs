@@ -33,10 +33,14 @@ PDFs, are not in the repository.
 |---|---|---|---|
 | World Economic Forum, Future of Jobs Report 2023, 2025, 2027 | `data/wef/` | The three PDFs | All rights reserved by WEF. Never commit the PDFs. |
 | O*NET 31.0 Database, USDOL/ETA | `data/onet/db_31_0_csv/` | `occupation_data`, `task_statements`, `task_ratings`, `related_occupations`, `knowledge`, `essential_skills`, `transferable_skills`, `software_skills`, `job_titles` | CC BY 4.0 |
+| ESCO classification v1.2.1, European Commission | `data/esco/v121/` | `occupations_en`, `occupationSkillRelations_en` | Reuse with attribution |
+| Official ESCO-O*NET crosswalk | `data/esco/onet_esco_crosswalk.csv` | The one file | Same |
 | Anthropic Economic Index, release of 26 June 2026 | `data/aei/release_2026_06_26/data/` | `aei_claude_ai_2026-06-26.csv` | CC BY (data) |
 
 Get O*NET from <https://www.onetcenter.org/database.html> and the Economic Index from
-<https://huggingface.co/datasets/Anthropic/EconomicIndex>. ESCO is not used.
+<https://huggingface.co/datasets/Anthropic/EconomicIndex>. Get ESCO (CSV, English) from
+<https://esco.ec.europa.eu/en/use-esco/download> and the crosswalk from
+<https://esco.ec.europa.eu/en/use-esco/other-crosswalks>.
 
 Where each WEF figure comes from (PDF page equals printed page):
 
@@ -134,6 +138,19 @@ skills. Ratings O*NET marks as "recommend suppress" are dropped.
   In-demand first, six at most (four on screen).
 - **A day in this job**: the destination's tasks with the highest importance rating.
 
+### 5b. Specific skills from ESCO (`pipeline/esco.py`)
+
+Each O*NET occupation is joined to ESCO occupations through the official crosswalk, using exact matches,
+or close matches when there is no exact one. Broad and narrow matches are ignored.
+
+- **Skills to build**: skills ESCO marks essential in the destination that the starting occupation does
+  not list at all, essential or optional. Those shared by more of the matched occupations come first, then
+  the most widely used. Eight at most.
+- **Likely have**: essential destination skills the starting occupation does list. Five at most.
+
+When a move has no usable match on either side, only the O*NET areas are shown. About three in four moves
+have an ESCO view. ESCO job titles are also added to search and matching.
+
 ### 6. AI usage per task (`pipeline/build_tasks.py`)
 
 Global rows of the Economic Index at O*NET task level, using the automation and augmentation buckets.
@@ -164,8 +181,8 @@ occupation     = average over lines of (best line_score)^2 + 0.8 * title_score^2
 The three occupations scoring above 0.08 are offered and you pick one. A typed line is attached to a
 task statement only if they share at least two words and `line_score` is 0.4 or more.
 
-On 30 made-up examples the expected occupation was in the top three 30 times with a job title and 19
-times without. I wrote the examples and the matcher, so expect worse in real use. English only.
+On 30 made-up examples the expected occupation was in the top three 30 times with a job title (first 27
+times) and 19 times without. I wrote the examples and the matcher, so expect worse in real use. English only.
 
 On a suggested move, a destination task is marked "sounds close" to one of your lines when at least 60%
 of the words in that line appear in the task.
@@ -232,6 +249,8 @@ by the U.S. Department of Labor, Employment and Training Administration (USDOL/E
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. Modifications: the data is filtered,
 joined to WEF roles and job titles, and used to compute related moves and skill differences. USDOL/ETA
 has not approved, endorsed or tested these modifications. O*NET® is a trademark of USDOL/ETA.
+
+This service uses the [ESCO classification](https://esco.ec.europa.eu/) of the European Commission.
 
 AI usage data: [Anthropic Economic Index](https://huggingface.co/datasets/Anthropic/EconomicIndex) by
 Anthropic, CC BY.

@@ -37,6 +37,8 @@ export type Path = {
   build: string[];
   software: string[];
   noProfile: boolean;
+  /** Specific skills from the matching European occupations; null without an exact or close match. */
+  esco: { shared: string[]; build: string[] } | null;
 };
 
 export type JobTitle = [title: string, roleIds: string[]];
