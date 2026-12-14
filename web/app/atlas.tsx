@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowRight, Bird, CircleHelp, Link2, Pause, Play, Route, Search, Shuffle, TrendingDown, TrendingUp, X } from "lucide-react";
+import { ArrowRight, Bird, CircleHelp, Link2, List, Pause, Play, Route, Search, Shuffle, TrendingDown, TrendingUp, X } from "lucide-react";
 import Link from "next/link";
 import { KeyboardEvent, useCallback, useEffect, useMemo, useState } from "react";
 import Flock from "./flock";
 import { More, Tip } from "./info";
-import { Chips, Growth } from "./ui";
+import { Chips, Growth, Strength } from "./ui";
 import { JobTitle, Label, Role, WINDOWS, YEARS, Year, search, signed } from "./lib";
 
 const LABELS: { key: Label; text: string; Icon: typeof Bird }[] = [
@@ -126,13 +126,13 @@ export default function Atlas() {
           <p>
             {roles && `${roles.length - missing} roles`}
             <Tip text="Roles listed in this report. Flight between reports is animation, not data. Left and right carry no meaning." />
+            {roles && <AllRoles roles={roles} onPick={(id) => { select(id); scrollTo({ top: 0 }); }} />}
           </p>
         </div>
 
         {role && <Details key={role.id} role={role} roles={roles!} onPick={select} onClose={() => select(null)} />}
       </section>
 
-      {roles && <AllRoles roles={roles} onPick={(id) => { select(id); scrollTo({ top: 0 }); }} />}
     </>
   );
 }
@@ -220,6 +220,7 @@ function Paths({ role, roles, onPick }: { role: Role; roles: Role[]; onPick: (id
               <strong>{first.name}</strong>
               <span>{signed(net)}</span>
             </summary>
+            <Strength primary={p.primary} closestOnly={p.closestOnly} />
             {p.noProfile ? <p className="quiet">No skill ratings.</p> : <><h4>To build</h4><Chips tone="gap" items={p.build} /></>}
             {p.software.length > 0 && <><h4>Tools</h4><Chips tone="tool" items={p.software.slice(0, 4)} /></>}
             <button className="go" onClick={() => onPick(first.id)}>See this role <ArrowRight size={16} aria-hidden /></button>
@@ -266,21 +267,30 @@ function Details({ role, roles, onPick, onClose }: {
   );
 }
 
+type Order = "name" | "up" | "down";
+
+/** The flock as a list, for screen readers and for comparing many roles at once. */
 function AllRoles({ roles, onPick }: { roles: Role[]; onPick: (id: string) => void }) {
+  const [order, setOrder] = useState<Order>("name");
+  const latest = (r: Role) => [...YEARS].reverse().map((y) => r.editions[y]?.net).find((v) => v != null) ?? 0;
+  const sorted = [...roles].sort((a, b) =>
+    order === "name" ? a.name.localeCompare(b.name) : order === "up" ? latest(b) - latest(a) : latest(a) - latest(b));
   return (
-    <section className="all">
-      <h2>All roles <Tip text="The flock as a list: net growth in the 2023, 2025 and 2027 reports." /></h2>
-      <details>
-        <summary>Show {roles.length} roles</summary>
-        <ul>
-          {roles.map((r) => (
-            <li key={r.id}>
-              <button onClick={() => onPick(r.id)}>{r.name}</button>
-              <span>{YEARS.map((y) => (r.editions[y]?.net == null ? "–" : signed(r.editions[y]!.net!))).join(" / ")}</span>
-            </li>
-          ))}
-        </ul>
-      </details>
-    </section>
+    <More title="All roles" text="List" icon={<List size={18} aria-hidden />}>
+      <div className="seg" role="group" aria-label="Sort by">
+        {([["name", "A to Z"], ["up", "Most growth"], ["down", "Most decline"]] as [Order, string][]).map(([key, text]) => (
+          <button key={key} aria-pressed={order === key} onClick={() => setOrder(key)}>{text}</button>
+        ))}
+      </div>
+      <p className="columns">Net growth: {YEARS.join(" / ")}</p>
+      <ul className="all">
+        {sorted.map((r) => (
+          <li key={r.id}>
+            <button onClick={(e) => { e.currentTarget.closest("dialog")?.close(); onPick(r.id); }}>{r.name}</button>
+            <span>{YEARS.map((y) => (r.editions[y]?.net == null ? "–" : signed(r.editions[y]!.net!))).join(" / ")}</span>
+          </li>
+        ))}
+      </ul>
+    </More>
   );
 }

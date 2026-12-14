@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { Label, Role, YEARS, Year, signed } from "./lib";
 
 const RISE = "#ffc247";
+const EXPLORE = "#8fd3ff"; // loosely related or closest-match moves, also dashed
 const FALL = "#ff8d7f";
 const INK = "#f2f6f5";
 const FAINT = "#9fc4c8";
@@ -217,8 +218,11 @@ export default function Flock(props: Props) {
           (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mx + t * t * to.x,
           (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * my + t * t * to.y,
         ];
-        ctx.strokeStyle = RISE;
-        ctx.lineWidth = 2;
+        const strong = path.primary && !path.closestOnly;
+        const colour = strong ? RISE : EXPLORE;
+        ctx.strokeStyle = colour;
+        ctx.lineWidth = strong ? 2.5 : 2;
+        ctx.setLineDash(strong ? [] : [7, 6]);
         ctx.beginPath();
         ctx.moveTo(x0, y0);
         for (let i = 1; i <= 24; i++) {
@@ -226,6 +230,7 @@ export default function Flock(props: Props) {
           ctx.lineTo(x, y);
         }
         ctx.stroke();
+        ctx.setLineDash([]);
         // a scout keeps flying the route
         if (!still) {
           const [x, y] = at(((now - chosenAt) / 2600) % 1);
@@ -233,7 +238,7 @@ export default function Flock(props: Props) {
         }
         if (progress > 0.9) {
           const missing = to.role.editions[year]?.net == null ? " (another report)" : "";
-          label(to.x, to.y - 18, to.role.name + missing, RISE);
+          label(to.x, to.y - 18, to.role.name + missing, colour);
         }
       }
     }
@@ -341,7 +346,7 @@ export default function Flock(props: Props) {
       <canvas
         ref={canvas}
         role="img"
-        aria-label={`Flock of job roles placed by expected net growth in the ${props.year} report. The same values are listed in the All roles section below.`}
+        aria-label={`Flock of job roles placed by expected net growth in the ${props.year} report. The same values are in the List popup.`}
       />
 
   );

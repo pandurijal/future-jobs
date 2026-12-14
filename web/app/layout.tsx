@@ -29,7 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </header>
         <main>{children}</main>
         <footer>
-          Built by Pandu Rijal
+          <span>Built by <a href="https://pandurijal.com" target="_blank" rel="noopener">Pandu Rijal</a></span>
           <Tip label="About this project" text="Independent project, not affiliated with or endorsed by the World Economic Forum." />
         </footer>
       </body>

@@ -6,7 +6,7 @@ import { FormEvent, KeyboardEvent, useEffect, useMemo, useState } from "react";
 import { Role, YEARS, signed } from "../lib";
 import { More, Tip } from "../info";
 import type { Skill } from "../skills/skills";
-import { Chips, Growth, Wing } from "../ui";
+import { Chips, Growth, Strength, Wing } from "../ui";
 import { Index, Occupation, buildIndex, closestTask, nearest, splitTasks, usage } from "./match";
 
 type Data = { index: Index; roles: Map<string, Role> };
@@ -137,6 +137,8 @@ export default function Me() {
   );
 }
 
+const tone = (p: { primary: boolean; closestOnly: boolean }) => (p.primary && !p.closestOnly ? "strong" : "explore");
+
 const latest = (role?: Role) => [...YEARS].reverse().map((y) => role?.editions[y]?.net).find((v) => v != null) ?? null;
 
 function Result({ data, occupation, lines }: { data: Data; occupation: Occupation; lines: string[] }) {
@@ -187,7 +189,7 @@ function Fly({ data, occupation }: { data: Data; occupation: Occupation }) {
           {goals.map((g, i) => {
             const to = spot(i);
             return (
-              <path key={g.role.id} className={i === at ? "on" : ""} style={{ animationDelay: `${i * 180}ms` }}
+              <path key={g.role.id} className={`${tone(g.path)}${i === at ? " on" : ""}`} style={{ animationDelay: `${i * 180}ms` }}
                 d={`M${start.x} ${start.y} Q${(start.x + to.x) / 2} ${Math.min(start.y, to.y) - 16} ${to.x} ${to.y}`} />
             );
           })}
@@ -197,8 +199,12 @@ function Fly({ data, occupation }: { data: Data; occupation: Occupation }) {
           <b>{own === null ? "no figure" : signed(own)}</b>
           <span>You</span>
         </div>
+        <ul className="key" aria-label="Line styles">
+          <li className="strong">Strong link</li>
+          <li className="explore">Exploratory</li>
+        </ul>
         {goals.map((g, i) => (
-          <button key={g.role.id} className="perch" aria-pressed={i === at} onClick={() => setAt(i)}
+          <button key={g.role.id} className={`perch ${tone(g.path)}`} aria-pressed={i === at} onClick={() => setAt(i)}
             style={{ left: `${spot(i).x}%`, top: `${spot(i).y}%`, animationDelay: `${300 + i * 180}ms` }}>
             <Wing />
             <b>{signed(latest(g.role) ?? 0)}</b>
@@ -218,6 +224,7 @@ function Fly({ data, occupation }: { data: Data; occupation: Occupation }) {
             <p>Skills, tools and tasks describe the typical US job (O*NET), not you.</p>
           </More>
         </h2>
+        <Strength primary={chosen.path.primary} closestOnly={chosen.path.closestOnly} />
         <Growth role={chosen.role} />
         {chosen.path.noProfile ? (
           <p>O*NET has no skill ratings here.</p>

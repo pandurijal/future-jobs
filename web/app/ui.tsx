@@ -1,4 +1,18 @@
+import { Tip } from "./info";
 import { Role, YEARS, signed } from "./lib";
+
+/** How much weight a suggested move can bear. */
+export function Strength({ primary, closestOnly }: { primary: boolean; closestOnly: boolean }) {
+  const strong = primary && !closestOnly;
+  return (
+    <p className={strong ? "strength strong" : "strength"}>
+      {strong ? "Strong link" : "Exploratory"}
+      <Tip text={strong
+        ? "O*NET lists the two occupations as closely related, and both roles have a matching O*NET occupation."
+        : [!primary && "O*NET rates these as only loosely related.", closestOnly && "One role has no exact O*NET occupation, so a closest match stands in."].filter(Boolean).join(" ")} />
+    </p>
+  );
+}
 
 /** A bird with beating wings. */
 export function Wing({ size = 44 }: { size?: number }) {
