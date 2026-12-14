@@ -1,0 +1,14 @@
+# Source data and anything derived from it stays local (WEF material must never be committed)
+data/
+*.pdf
+.DS_Store
+.env*
+.venv/
+__pycache__/
+.pytest_cache/
+web/node_modules/
+web/.next/
+web/out/
+web/public/data/
+web/next-env.d.ts
+*.tsbuildinfo

@@ -1,0 +1,3 @@
+pdfplumber==0.11.11
+pypdf
+pytest==9.2.0
